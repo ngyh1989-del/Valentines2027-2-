@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#32131d">
+<title>The Applicant vs. 芭芭拉布拉特 | Valentine's 2027</title>
+<style>
+:root{--wine:#32131d;--wine2:#4a1c2b;--gold:#c9a45c;--paper:#f5eedf;--ink:#2b2020;--muted:#786b62;--line:#d8c9ae}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#633044 0,#241019 70%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:18px}
+.wrap{max-width:760px;margin:0 auto}.topline{color:#e8d6ad;text-align:center;letter-spacing:.18em;font:11px Arial,sans-serif;margin:12px 0 18px}
+.paper{background:var(--paper);border:1px solid var(--gold);box-shadow:0 18px 55px #0008;padding:clamp(22px,5vw,48px);position:relative}
+.paper:before{content:"";position:absolute;inset:8px;border:1px solid #c9b68f;pointer-events:none}
+.content{position:relative;z-index:1}.court{text-align:center;color:var(--wine);font-size:clamp(24px,5vw,39px);line-height:1.12;margin:8px 0}
+.subtitle{text-align:center;font:11px Arial,sans-serif;letter-spacing:.16em;color:var(--muted);margin:12px 0 28px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0}
+h2{font-size:clamp(22px,4vw,30px);color:var(--wine);text-align:center;margin:10px 0 18px}
+h3{font-size:20px;color:var(--wine);margin:12px 0}
+p{line-height:1.65;font-size:17px}.small{font:12px Arial,sans-serif;color:var(--muted);line-height:1.55}.center{text-align:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.16em;color:#8c7040;text-align:center;margin:5px 0 12px}
+.btn{display:block;width:100%;border:1px solid var(--gold);background:var(--wine);color:#fff7e8;padding:15px 18px;font: bold 13px Arial,sans-serif;letter-spacing:.07em;cursor:pointer;margin:12px 0;transition:.2s}
+.btn:hover{background:var(--wine2);transform:translateY(-1px)}.btn.secondary{background:transparent;color:var(--wine);border-color:var(--wine)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.gavel{font-size:42px;text-align:center;animation:tap 2.5s infinite;transform-origin:70% 80%}@keyframes tap{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-18deg)}95%{transform:rotate(5deg)}}
+.count{border-top:1px solid var(--line);padding:14px 0}.count strong{color:var(--wine)}
+.progress{height:5px;background:#e3d8c5;margin:18px 0}.progress span{display:block;height:100%;background:var(--gold);transition:width .3s}
+.options{display:grid;gap:10px;margin:20px 0}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fffaf0;border:1px solid var(--line);padding:13px;cursor:pointer;font:15px/1.5 Arial,sans-serif;color:var(--ink)}.option input{accent-color:var(--wine);margin-top:4px}.option:has(input:checked){border:2px solid var(--wine);background:#f2e6d1;padding:12px}
+textarea{width:100%;min-height:110px;padding:12px;border:1px solid #b9a98c;background:#fffdf8;font:15px/1.5 Arial,sans-serif;resize:vertical;margin-top:8px}
+.hidden{display:none!important}.reaction{background:#eee2cd;border-left:3px solid var(--gold);padding:12px 14px;font-style:italic;line-height:1.5;margin:16px 0}
+.stamp{display:inline-block;border:3px double #8b263e;color:#8b263e;padding:8px 16px;font:bold 20px Arial,sans-serif;letter-spacing:.12em;transform:rotate(-4deg);margin:12px 0}
+.verdict{text-align:center;color:#8b263e;font:bold clamp(27px,6vw,42px) Arial,sans-serif;letter-spacing:.06em;margin:22px 0}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice-row .btn{min-height:58px}
+.footer{text-align:center;color:#e7d7b8;font:11px Arial,sans-serif;letter-spacing:.1em;margin:18px 0}
+@media(max-width:520px){body{padding:9px}.paper{padding:22px 17px}.choice-row{grid-template-columns:1fr}.paper:before{inset:5px}p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topline">THE HIGH COURT OF FEELINGS · SPECIAL VALENTINE'S SESSION</div>
+<main class="paper"><div class="content" id="app"></div></main>
+<div class="footer">CASE NO. 1402-2027 · ALL PROCEEDINGS RECORDED FOR ROMANTIC PURPOSES</div>
+</div>
+<script>
+const accused = "芭芭拉布拉特";
+const questions = [
+ {title:"The heart theft incident",prompt:"What is your plea to the charge of stealing the Applicant's heart?",opts:[
+ "Guilty. No regrets.",
+ "Not guilty. The Applicant willingly surrendered it.",
+ "I refuse to answer without legal representation."
+ ],reaction:["The court appreciates your honesty. The Applicant, however, may need a moment.","The court notes that the Applicant's alleged surrender remains under investigation.","Legal representation? This is getting unnecessarily serious."]},
+ {title:"The thinking incident",prompt:"When you say, “Today u like not thinking ar?”, what is the most appropriate defence the Applicant should give?",opts:[
+ "I was thinking. Just didn't realise there was a hidden question.",
+ "You said you weren't hinting! How was I supposed to know?",
+ "I can't read your mind, especially when you said you weren't hinting!"
+ ],reaction:["The court accepts that hidden questions can be difficult to detect.","The Applicant would like this statement entered into the record.","The court recognises this as a recurring communication challenge."]},
+ {title:"Pokémon financial misconduct",prompt:"How do you plead to getting the Applicant hooked on Pokémon cards and TCG?",opts:[
+ "Guilty. But collecting Pokémon cards is a perfectly reasonable hobby.",
+ "Not guilty. The Applicant could have stopped buying them anytime.",
+ "I demand that all Pokémon-related expenses be excluded from the evidence."
+ ],reaction:["The court notes that the Applicant's wallet strongly disagrees.","The court finds the Applicant's self-control defence questionable.","Denied. The Pokémon receipts remain admissible."]},
+ {title:"Disconnected communication",prompt:"The Applicant maintains that he was responding perfectly well. What is your position?",opts:[
+ "The replies were definitely disconnected.",
+ "The Applicant needs to improve his communication skills.",
+ "Perhaps both parties need subtitles."
+ ],reaction:["The Applicant objects. The court has heard this allegation before.","The court recommends further investigation, preferably with examples.","A practical suggestion. The court may consider funding subtitles."]},
+ {title:"The identity crisis",prompt:"When you decide to give the Applicant an English name, what should he do?",opts:[
+ "Accept the name John. Sounds like a respectable gentleman.",
+ "Accept Malcolm. If the walking and dressing already match the character from Pace, I might as well commit to the role.",
+ "Object! I was born with an identity. I did not consent to this rebranding exercise."
+ ],reaction:["John. Simple, dependable, and suspiciously ordinary.","The court notes that the Malcolm resemblance has been repeatedly alleged.","The court reminds the Applicant that identity changes may be imposed by the accused."]},
+ {title:"The alleged food pouch",prompt:"When you accuse the Applicant of having a belly or a food pouch, what is his best defence?",opts:[
+ "This isn't a belly. It's a strategic food storage compartment.",
+ "I demand a second opinion. Preferably from someone who likes me.",
+ "No further questions. I refuse to let this case damage my self-esteem."
+ ],reaction:["The court accepts this creative explanation without endorsing it.","The court cannot guarantee an unbiased second opinion.","The court advises the Applicant to maintain confidence."]}
+];
+const answers = Array(questions.length).fill(null);
+let step=0,appeals=0;
+const app=document.getElementById('app');
+function show(html){app.innerHTML=html;window.scrollTo({top:0,behavior:'smooth'});}
+function shell(eyebrow,title,body,buttons=''){show(`<div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${body}${buttons}`);}
+function opening(){shell("CASE NO. 1402-2027","THE APPLICANT VS. "+accused,`
+<div class="gavel">⚖️ 🔨</div><div class="subtitle">THE HIGH COURT OF FEELINGS</div><div class="rule"></div>
+<h3 class="center">OFFICIAL COURT SUMMONS</h3><p>Dear ${accused},</p>
+<p>You are hereby summoned to appear before the High Court of Feelings to answer several serious allegations brought against you by the Applicant.</p>
+<p>The charges include:</p><ul><li>Unauthorised theft of the Applicant's heart.</li><li>Repeated disruption of the Applicant's peace.</li><li>Excessive influence over Pokémon TCG spending and collecting habits.</li><li>Other offences of questionable nature.</li></ul>
+<p>Failure to appear may result in further romantic consequences.</p><div class="rule"></div>`,
+`<button class="btn" onclick="charges()">I ACKNOWLEDGE THE SUMMONS</button>`);}
+function charges(){shell("THE APPLICANT PRESENTS THE CASE","SIX COUNTS OF ALLEGED MISCONDUCT",`
+<div class="count"><strong>COUNT 1: Unlicensed heart theft</strong><p>Stealing the Applicant's heart without submitting the necessary application, paperwork or declaration.</p></div>
+<div class="count"><strong>COUNT 2: Questionable thinking allegations</strong><p>Frequently asking the Applicant, “Today u like not thinking ar?” despite the Applicant having a perfectly functioning brain.</p></div>
+<div class="count"><strong>COUNT 3: Pokémon-related financial misconduct</strong><p>Causing the Applicant to develop an excessive interest in Pokémon cards and TCG, getting the Applicant hooked on collecting Pokémon cards, and resulting in suspicious damage to the Applicant's wallet.</p></div>
+<div class="count"><strong>COUNT 4: Disconnected communication</strong><p>Repeatedly alleging that the Applicant's replies are disconnected, despite the Applicant's sincere belief that he was responding perfectly well to the conversation.</p></div>
+<div class="count"><strong>COUNT 5: Unauthorised identity changes</strong><p>Repeatedly assigning the Applicant English names such as John or Malcolm without his consent.</p></div>
+<div class="count"><strong>COUNT 6: Food pouch allegations</strong><p>Repeatedly accusing the Applicant of having a belly or a food pouch. The Applicant maintains that these allegations are exaggerated and potentially defamatory.</p></div>`,
+`<button class="btn" onclick="step=0;question()">PROCEED TO CROSS-EXAMINATION</button>`);}
+function question(){
+ const q=questions[step],a=answers[step];
+ let opts=q.opts.map((o,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" ${a&&a.type==='choice'&&a.value===i?'checked':''} onchange="choose(${i})"><span><b>${String.fromCharCode(65+i)}.</b> ${o}</span></label>`).join('');
+ opts+=`<label class="option"><input type="radio" name="answer" value="other" ${a&&a.type==='other'?'checked':''} onchange="choose('other')"><span><b>D. Others</b> — tell the court what you really think.</span></label>`;
+ shell(`CROSS-EXAMINATION · QUESTION ${step+1} OF 6`,q.title,`
+ <div class="progress"><span style="width:${(step+1)/6*100}%"></span></div><p>${accused}, you are the accused. The court will now examine this charge. Choose your answer carefully. Your response may be used against you.</p><h3>${q.prompt}</h3>
+ <div class="options">${opts}</div>
+ <div id="otherWrap" class="${a&&a.type==='other'?'':'hidden'}"><label class="small" for="remarks">YOUR REMARKS FOR THE COURT</label><textarea id="remarks" placeholder="Type your own answer or rebuttal here...">${a&&a.type==='other'?escapeHtml(a.text):''}</textarea></div>
+ <div id="reaction" class="reaction ${a&&a.type==='choice'?'':'hidden'}">${a&&a.type==='choice'?q.reaction[a.value]:''}</div>`,
+ `<button class="btn" onclick="nextQuestion()">SUBMIT ANSWER</button><button class="btn secondary" onclick="${step===0?'charges()':'step--;question()'}">BACK</button>`);
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function choose(v){
+ const wrap=document.getElementById('otherWrap'),reaction=document.getElementById('reaction');
+ if(v==='other'){wrap.classList.remove('hidden');reaction.classList.add('hidden');}
+ else{wrap.classList.add('hidden');reaction.textContent=questions[step].reaction[v];reaction.classList.remove('hidden');}
+}
+function nextQuestion(){
+ const selected=document.querySelector('input[name="answer"]:checked');
+ if(!selected){alert('The court requires an answer before proceeding.');return;}
+ if(selected.value==='other'){
+  const text=document.getElementById('remarks').value.trim();
+  if(!text){alert('Please enter your remarks before submitting.');return;}
+  answers[step]={type:'other',text};
+ }else answers[step]={type:'choice',value:Number(selected.value)};
+ if(step<5){step++;question();}else verdict();
+}
+function verdict(){shell("AFTER CAREFUL CONSIDERATION OF ALL SIX CHARGES...","THE COURT HAS REACHED A VERDICT",`
+<p class="center">The court finds ${accused}:</p><ul><li>Guilty of stealing the Applicant's heart.</li><li>Guilty of causing occasional confusion.</li><li>Guilty of getting the Applicant hooked on Pokémon cards and TCG.</li><li>Guilty of causing suspicious damage to the Applicant's wallet.</li><li>Guilty of repeatedly questioning the Applicant's thinking abilities.</li><li>Guilty of being the one person the Applicant willingly allows to disturb his peace.</li></ul>
+<div class="center"><div class="stamp">VERDICT</div><div class="verdict">GUILTY ON ALL COUNTS</div></div><h3 class="center">THE SENTENCE</h3>
+<p>${accused} is hereby sentenced to continue annoying the Applicant indefinitely, with no possibility of parole.</p><p>The court further orders that both parties must continue to tolerate each other's nonsense.</p>`,
+`<button class="btn" onclick="invitation()">THE COURT WILL NOW ADJOURN</button>`);}
+function invitation(){shell("ONE FINAL MATTER BEFORE THE COURT ADJOURNS...","A QUESTION REMAINS",`
+<p>Despite all the charges, misunderstandings, Pokémon cards, questionable hints and alleged food pouch...</p><p class="center">${accused},</p><h2>Will you be my Valentine?</h2><p class="center"><b>14 February 2027</b></p><p class="center small">The court awaits your final decision.</p><div class="gavel">❤️</div>`,
+`<div class="choice-row"><button class="btn" id="yesBtn" onclick="accepted()">I ACCEPT THE SENTENCE ❤️</button><button class="btn secondary" onclick="appeal()">I WOULD LIKE TO APPEAL</button></div><div id="appealMsg" class="reaction hidden"></div>`);}
+function appeal(){const msgs=["Appeal rejected. The court is not accepting complaints today.","Your lawyer has advised you to reconsider.","The Applicant would like to remind you that dinner is on the line.","Your appeal has been forwarded to the Department of Unnecessary Complications.","One more appeal and the YES button will occupy the entire courtroom."];const el=document.getElementById('appealMsg');el.textContent=msgs[Math.min(appeals,msgs.length-1)];el.classList.remove('hidden');appeals++;const b=document.getElementById('yesBtn');b.style.fontSize=Math.min(13+appeals*3,30)+'px';b.style.padding=Math.min(15+appeals*5,38)+'px 12px';}
+function accepted(){shell("VERDICT: CASE CLOSED","CONGRATULATIONS, "+accused+"!",`
+<div class="center"><div class="stamp">CASE CLOSED</div></div><p>You have officially been appointed:</p><ul><li>Chief Executive Officer of the Applicant's heart.</li><li>Permanent owner of the alleged food pouch.</li><li>Pokémon TCG spending supervisor (unpaid position).</li><li>The Applicant's Valentine for 2027.</li></ul><p>No further appeals will be entertained.</p><h3 class="center">Now go and decide what we're eating.</h3><div class="gavel">❤️</div>`,
+`<button class="btn" onclick="transcript()">SUBMIT COURT TRANSCRIPT</button><p class="small center">Your six answers and final decision will be included. Tap the button to share it with the Applicant on WhatsApp.</p>`);}
+function transcriptText(){
+ let out="THE HIGH COURT OF FEELINGS\nCOURT TRANSCRIPT · CASE NO. 1402-2027\nAccused: "+accused+"\n\n";
+ answers.forEach((a,i)=>{out+=`QUESTION ${i+1}: ${questions[i].title}\n`;if(!a){out+="No answer recorded.\n";}else if(a.type==='other'){out+="D. Others\n"+a.text+"\n";}else{out+=String.fromCharCode(65+a.value)+". "+questions[i].opts[a.value]+"\n";}out+="\n";});
+ out+="FINAL VALENTINE'S DECISION: ACCEPTED ❤️\nDate: 14 February 2027\n";
+ return out;
+}
+async function transcript(){
+ const text=transcriptText();
+ if(navigator.share){
+  try{await navigator.share({title:"Court Transcript — Valentine's 2027",text});}
+  catch(e){if(e.name!=='AbortError')fallbackShare(text);}
+ }else fallbackShare(text);
+}
+function fallbackShare(text){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert("Transcript copied. Open WhatsApp, choose our chat and paste it." )).catch(()=>manualTranscript(text));}
+ else manualTranscript(text);
+}
+function manualTranscript(text){show(`<div class="eyebrow">COURT RECORD</div><h2>YOUR TRANSCRIPT</h2><p class="small">Copy the transcript below and send it to the Applicant on WhatsApp.</p><textarea style="min-height:340px" id="transcriptText">${escapeHtml(text)}</textarea><button class="btn" onclick="copyTranscript()">COPY TRANSCRIPT</button>`);}
+function copyTranscript(){const t=document.getElementById('transcriptText');t.select();try{document.execCommand('copy');alert('Copied. Now paste it into WhatsApp.');}catch(e){alert('Please select and copy the transcript manually.');}}
+opening();
+</script>
+</body>
+</html>
